@@ -21,6 +21,7 @@
             "end_date": "2026-11-26",
             "text": "EARLY BLACK FRIDAY · UP TO 45% OFF 6 MONTHS · OUR LOWEST PRICE OF THE YEAR",
             "text_mobile": "EARLY BLACK FRIDAY · 45% OFF 6 MONTHS",
+            "templates": "",
             "countdown": "off",
             "count_date": ""
           }
@@ -32,6 +33,7 @@
             "end_date": "2026-11-29",
             "text": "BLACK FRIDAY · UP TO 45% OFF BUNDLES · ENDS MONDAY",
             "text_mobile": "BLACK FRIDAY · UP TO 45% OFF BUNDLES",
+            "templates": "",
             "countdown": "dhm",
             "count_date": "2026-11-30"
           }
@@ -43,6 +45,7 @@
             "end_date": "2026-11-30",
             "text": "LAST DAY · UP TO 45% OFF BUNDLES · ENDS TONIGHT",
             "text_mobile": "LAST DAY · UP TO 45% OFF BUNDLES",
+            "templates": "",
             "countdown": "hms",
             "count_date": ""
           }
@@ -51,10 +54,10 @@
           "type": "phase",
           "settings": {
             "start_date": "2026-12-01",
-            "end_date": "2026-12-03",
-            "text": "CYBER WEEK · ENDS THURSDAY",
-            "text_mobile": "CYBER WEEK · ENDS THURSDAY",
-            "templates": "black-friday, black-friday-a, black-friday-b, pcos-black-friday, pcos-black-friday-b, over-40-black-friday, over-40-black-friday-b, switch-black-friday-b",
+            "end_date": "2027-02-01",
+            "text": "Winter offer · 30% off · Ends soon",
+            "text_mobile": "Winter offer · 30% off · Ends soon",
+            "templates": "pcos-promo, over-40-promo, pcos-black-friday",
             "countdown": "off",
             "count_date": ""
           }
@@ -79,6 +82,7 @@
         "alt_text_mobile": "BLACK FRIDAY • 35% OFF YOUR FIRST SUBSCRIPTION [countdown]",
         "alt_click_action": "klaviyo",
         "alt_link": "",
+        "alt_klaviyo_form_id": "WeDJTX",
         "text_mobile": "BLACK FRIDAY • UP TO 45% OFF [countdown]",
         "click_action": "klaviyo",
         "link": "shopify://products/myo-d-chiro-inositol-powder",
@@ -103,8 +107,7 @@
         "color_text": "#ffffff",
         "fade_width": 40,
         "fade_strength": 50,
-        "fade_color": "#182769",
-        "alt_klaviyo_form_id": "WeDJTX"
+        "fade_color": "#182769"
       }
     },
     "announcement-bar": {
@@ -231,18 +234,18 @@
         "transparent_header": false,
         "lp_templates": "",
         "lp_cta_text": "Get the bundle",
+        "lp_alt_templates": "black-friday-b, pcos-black-friday, over-40-black-friday-b, pcos-black-friday-b, switch-black-friday-b",
+        "lp_cta_text_alt": "Get 35% off",
         "lp_cta_link": "#Product-Slider",
         "lp_show_cart": true,
         "lp_reveal_on_scroll": true,
-        "mobile_secondary_menu": "",
-        "show_social_links": false,
-        "show_language_switcher": false,
-        "show_currency_switcher": false,
-        "lp_alt_templates": "black-friday-b, pcos-black-friday, over-40-black-friday-b, pcos-black-friday-b, switch-black-friday-b",
         "lp_btn_templates": "black-friday, black-friday-a, black-friday-b, black-friday-bundles, over-40-black-friday, over-40-black-friday-b, pcos-black-friday, pcos-black-friday-b, switch-black-friday-b",
         "lp_btn_text": "Shop Black Friday",
         "lp_btn_link": "#Product-Slider",
-        "lp_cta_text_alt": "Get 35% off"
+        "mobile_secondary_menu": "",
+        "show_social_links": false,
+        "show_language_switcher": false,
+        "show_currency_switcher": false
       }
     },
     "scrolling_content_6aU9GY": {
