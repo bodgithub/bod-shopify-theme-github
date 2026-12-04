@@ -398,9 +398,12 @@ line-hight:0.9;}
 /* a typographic asterisk at a fixed px size, raised to the top of the line like a footnote mark */
 .image-with-text-overlay--content .hero-star { display: inline-block; vertical-align: top; margin-left: 0.05em; position: relative; top: 0.1em; color: var(--star-color, #4d61cf); font-size: var(--star-size, 16px); line-height: 1; font-weight: 600; font-style: normal; }
 
-/* Heading block: optional right padding, desktop only */
+/* Heading block: optional right padding, set separately for desktop and phones */
 @media only screen and (min-width: 768px) {
   .image-with-text-overlay--content [style*="--hero-h-pr"] { padding-right: var(--hero-h-pr); }
+}
+@media only screen and (max-width: 767px) {
+  .image-with-text-overlay--content [style*="--hero-h-mpr"] { padding-right: var(--hero-h-mpr); }
 }
 
 /* Roundel block: a circular badge on the right half of the banner. The centre point is set per breakpoint:
