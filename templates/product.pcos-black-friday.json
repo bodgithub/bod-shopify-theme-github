@@ -56,46 +56,6 @@
             "star_color": "#4d61cf"
           }
         },
-        "text_ddgiwk": {
-          "type": "text",
-          "settings": {
-            "text": "<p>WINTER PROMO:</p>",
-            "description_color": "#d5bc82",
-            "description_size": "small",
-            "pad_left": 0,
-            "pad_right": 0,
-            "text_size_desktop": 10,
-            "text_size_mobile": 12,
-            "font_weight": "inherit",
-            "line_height": 1.3,
-            "align_desktop": "inherit",
-            "align_mobile": "inherit",
-            "pad_top": 0,
-            "pad_bottom": 4
-          }
-        },
-        "heading_piQi7H": {
-          "type": "heading",
-          "settings": {
-            "text": "<h2>30% off your first subscription</h2>",
-            "heading_color": "#ffe2a0",
-            "heading_size": "h1-xlarge",
-            "heading_size_desktop": 22,
-            "heading_size_mobile": 18,
-            "body_size_desktop": 12,
-            "body_size_mobile": 12,
-            "margin_top": 0,
-            "margin_bottom": 14,
-            "pad_right_desktop": 96,
-            "ribbon": false,
-            "ribbon_side": "left",
-            "ribbon_color": "#ffffff",
-            "ribbon_points": "4",
-            "show_star": false,
-            "star_size": 16,
-            "star_color": "#182769"
-          }
-        },
         "text_nBWEND": {
           "type": "text",
           "settings": {
@@ -143,6 +103,52 @@
             "height": 10
           }
         },
+        "text_ddgiwk": {
+          "type": "text",
+          "settings": {
+            "text": "<p>WINTER OFFER</p>",
+            "description_color": "#d5bc82",
+            "description_size": "small",
+            "pad_left": 0,
+            "pad_right": 0,
+            "text_size_desktop": 10,
+            "text_size_mobile": 12,
+            "font_weight": "inherit",
+            "line_height": 1.3,
+            "align_desktop": "inherit",
+            "align_mobile": "inherit",
+            "pad_top": 0,
+            "pad_bottom": 4
+          }
+        },
+        "heading_piQi7H": {
+          "type": "heading",
+          "settings": {
+            "text": "<h2>30% off&nbsp;your&nbsp;<br/>first&nbsp;order</h2>",
+            "heading_color": "#ffe2a0",
+            "heading_size": "h1-xlarge",
+            "heading_size_desktop": 22,
+            "heading_size_mobile": 18,
+            "body_size_desktop": 12,
+            "body_size_mobile": 12,
+            "margin_top": 0,
+            "margin_bottom": 14,
+            "pad_right_desktop": 96,
+            "ribbon": false,
+            "ribbon_side": "left",
+            "ribbon_color": "#ffffff",
+            "ribbon_points": "4",
+            "show_star": false,
+            "star_size": 16,
+            "star_color": "#182769"
+          }
+        },
+        "space_KHieE4": {
+          "type": "space",
+          "settings": {
+            "height": 120
+          }
+        },
         "benefits_aJgNxk": {
           "type": "benefits",
           "settings": {
@@ -159,22 +165,22 @@
             "frosted_blur": 6,
             "frosted_radius": 16,
             "benefit_1": "Studied in women with and without PCOS*",
-            "benefit_2": "The full 4g clinical dose, daily",
-            "benefit_3": "Dissolves in coffee",
+            "benefit_2": "The full 4g clinical dose",
+            "benefit_3": "Vanishes in coffee",
             "benefit_4": "",
             "benefit_5": ""
           }
         },
-        "space_KHieE4": {
+        "space_cXMaLA": {
           "type": "space",
           "settings": {
-            "height": 30
+            "height": 10
           }
         },
         "button_VT7BT3": {
           "type": "button",
           "settings": {
-            "button_text": "Get 30% off your first subscription",
+            "button_text": "Get 30% off when you subscribe",
             "button_link": "/products/myo-d-chiro-inositol-powder?view=pcos-black-friday#Product-Slider",
             "button_color": "white",
             "button_icon": "chevron",
@@ -262,13 +268,14 @@
       "block_order": [
         "bod_stars_GnUDMz",
         "heading_P4TPAj",
-        "text_ddgiwk",
-        "heading_piQi7H",
         "text_nBWEND",
         "heading_FkgMim",
         "space_aLTmef",
-        "benefits_aJgNxk",
+        "text_ddgiwk",
+        "heading_piQi7H",
         "space_KHieE4",
+        "benefits_aJgNxk",
+        "space_cXMaLA",
         "button_VT7BT3",
         "roundel_BkQg8k",
         "roundel_TbNexW"
@@ -276,7 +283,7 @@
       "custom_css": [],
       "settings": {
         "image": "shopify://shop_images/snowy-hero-banner-label-fixed-smaller.jpg",
-        "mobile_image": "shopify://shop_images/snowy-hero-banner-label-fixed-mobile.jpg",
+        "mobile_image": "shopify://shop_images/snowy-hero-banner-label-fixed-mobile-5.jpg",
         "image_parallax": true,
         "desktop_height": "desktop-height-650",
         "mobile_height": "mobile-height-fit",
