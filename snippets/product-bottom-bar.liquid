@@ -1,0 +1,121 @@
+{%- comment -%}
+  Bottom sticky add-to-cart bar for pages with the plan selector 1C.
+  Same look and behaviour as the symptom-check section's bar once you have scrolled past it
+  (product image + name, supply dropdown mirroring the plan cards, "Add to cart — price" button),
+  but without needing that section: it slides up once the product information section has
+  scrolled away and hides again when you scroll back to it.
+  On phones it slides away after a second without scrolling and returns on the next scroll.
+
+  Accepts: product, section
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign pbb = 'pbb-' | append: section.id -%}
+{% style %}
+  #{{ pbb }} {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: #ffffff; color: #1a2874;
+    box-shadow: 0 -8px 28px rgba(26, 40, 116, 0.12); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(105%); transition: transform .32s cubic-bezier(.2,.7,.2,1);
+  }
+  #{{ pbb }}[hidden] { display: none; }
+  #{{ pbb }}[data-state="after"] { transform: translateY(0); }
+  @media screen and (max-width: 749px) { #{{ pbb }}[data-state="after"][data-idle] { transform: translateY(105%); } }
+  @media (prefers-reduced-motion: reduce) { #{{ pbb }} { transition: none; } }
+  #{{ pbb }} .pbb__inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "prod prod" "sel add"; gap: 8px 10px; align-items: center; }
+  #{{ pbb }} .pbb__prod { grid-area: prod; display: flex; align-items: center; gap: 10px; min-width: 0; }
+  #{{ pbb }} .pbb__img { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex: 0 0 auto; background: #fbfaf9; }
+  #{{ pbb }} .pbb__name { font-size: 14px; line-height: 1.25; font-weight: var(--font-body-bold-weight, 500); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #{{ pbb }} .pbb__sel { grid-area: sel; min-width: 0; }
+  #{{ pbb }} .pbb__selwrap { position: relative; display: flex; align-items: center; min-height: 52px; background: #fff; border: 1px solid #3447af; border-radius: 10px; padding: 6px 34px 6px 12px; }
+  #{{ pbb }} .pbb__selface { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
+  #{{ pbb }} .pbb__seltitle { font-size: 14px; line-height: 1.25; font-weight: var(--font-body-bold-weight, 500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #{{ pbb }} .pbb__per { font-size: 11.5px; line-height: 1.2; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #{{ pbb }} .pbb__per:empty { display: none; }
+  #{{ pbb }} .pbb__chev { position: absolute; right: 12px; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); pointer-events: none; color: #4d61cf; }
+  #{{ pbb }} .pbb__select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; font: inherit; }
+  #{{ pbb }} .pbb__selwrap:focus-within { outline: 2px solid #4d61cf; outline-offset: 2px; }
+  #{{ pbb }} .pbb__add { grid-area: add; display: inline-flex; align-items: center; justify-content: center; gap: 7px; appearance: none; border: 0; cursor: pointer; font: inherit; font-size: 14px; white-space: nowrap; min-height: 52px; padding: 0 18px; border-radius: 10px; background: #3447af; color: #ffffff; font-weight: 600; letter-spacing: var(--button-letter-spacing, 0.02em); transition: background .15s, transform .14s; }
+  #{{ pbb }} .pbb__add:hover, #{{ pbb }} .pbb__add:focus-visible { background: #1a2874; color: #b9c2f5; transform: translateY(-1px); }
+  #{{ pbb }} .pbb__lock { width: 15px; height: 15px; flex: 0 0 auto; }
+  #{{ pbb }} .pbb__dash { opacity: .7; }
+  #{{ pbb }} .pbb__price:empty, #{{ pbb }} .pbb__dash:has(+ .pbb__price:empty) { display: none; }
+  @media screen and (min-width: 750px) {
+    #{{ pbb }} { padding: 12px 24px calc(12px + env(safe-area-inset-bottom, 0px)); }
+    #{{ pbb }} .pbb__inner { display: flex; justify-content: space-between; gap: 18px; }
+    #{{ pbb }} .pbb__prod { flex: 1 1 auto; }
+    #{{ pbb }} .pbb__img { width: 48px; height: 48px; }
+    #{{ pbb }} .pbb__name { font-size: 15px; white-space: normal; }
+    #{{ pbb }} .pbb__sel { flex: 0 0 auto; width: 280px; }
+    #{{ pbb }} .pbb__seltitle { font-size: 15px; }
+    #{{ pbb }} .pbb__add { padding: 0 24px; font-size: 15px; }
+  }
+{% endstyle %}
+<div class="pbb no-js-hidden" id="{{ pbb }}" data-pbb data-section="{{ section.id }}" data-state="hidden" hidden>
+  <div class="pbb__inner">
+    <div class="pbb__prod">
+      {%- if product and product.featured_image -%}<img class="pbb__img" src="{{ product.featured_image | image_url: width: 120 }}" alt="" width="48" height="48" loading="lazy">{%- endif -%}
+      <span class="pbb__name">{{ s.top_bar_title | default: product.title | escape }}</span>
+    </div>
+    <div class="pbb__sel">
+      <span class="pbb__selwrap">
+        <span class="pbb__selface" aria-hidden="true">
+          <span class="pbb__seltitle" data-pbb-title></span>
+          <span class="pbb__per" data-pbb-per></span>
+        </span>
+        <svg class="pbb__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        <select class="pbb__select" data-pbb-select aria-label="Supply"></select>
+      </span>
+    </div>
+    <button type="button" class="pbb__add" data-pbb-add>
+      <svg class="pbb__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      <span>{{ s.top_bar_button_label | default: 'Add to cart' | escape }}</span><span class="pbb__dash" aria-hidden="true">&mdash;</span><span class="pbb__price" data-pbb-price></span>
+    </button>
+  </div>
+</div>
+<script>
+(function(){
+  var bar = document.getElementById({{ pbb | json }});
+  if(!bar) return;
+  var sec = document.getElementById('shopify-section-' + bar.getAttribute('data-section'));
+  var ps = sec && sec.querySelector('[data-ps1c-root]');
+  if(!sec || !ps){ return; }
+  bar.hidden = false;
+  var selEl = bar.querySelector('[data-pbb-select]'), titleEl = bar.querySelector('[data-pbb-title]'), perEl = bar.querySelector('[data-pbb-per]'), priceEl = bar.querySelector('[data-pbb-price]'), addBtn = bar.querySelector('[data-pbb-add]');
+  function cardList(){ return [].slice.call(ps.querySelectorAll('[data-ps1c-card]')); }
+  function label(c){ var pill = c.getAttribute('data-ps1c-pill') || ''; return (c.getAttribute('data-ps1c-name') || '') + (pill ? ' (' + pill + ')' : ''); }
+  var built = false;
+  function build(){
+    if(built) return; built = true;
+    cardList().forEach(function(c){ var o = document.createElement('option'); o.value = c.getAttribute('data-ps1c-p') || ''; o.textContent = label(c); selEl.appendChild(o); });
+  }
+  /* mirror the selected plan card: name + pill, per-serving line, price */
+  function syncPlan(){
+    var c = ps.querySelector('[data-ps1c-card].is-selected'); if(!c) return;
+    build();
+    selEl.value = c.getAttribute('data-ps1c-p') || '';
+    titleEl.textContent = label(c);
+    perEl.textContent = c.getAttribute('data-ps1c-serving') || '';
+    priceEl.textContent = c.getAttribute('data-ps1c-price') || '';
+  }
+  selEl.addEventListener('change', function(){
+    var target = cardList().filter(function(c){ return c.getAttribute('data-ps1c-p') === selEl.value; })[0];
+    if(target){ target.click(); syncPlan(); }
+  });
+  document.addEventListener('ps1c:select', function(){ window.requestAnimationFrame(syncPlan); });
+  /* the bar's button presses the selector's own button, so plan, gift and code all carry over */
+  addBtn.addEventListener('click', function(){ var b = ps.querySelector('[data-ps1c-submit]'); if(b){ b.click(); } });
+  /* shown only once the whole product information section has scrolled away */
+  var idleTimer = null, phone = window.matchMedia ? window.matchMedia('(max-width: 749px)') : null, pending = false;
+  function place(){
+    pending = false;
+    var state = sec.getBoundingClientRect().bottom <= 80 ? 'after' : 'hidden';
+    bar.setAttribute('data-state', state);
+    bar.removeAttribute('data-idle');
+    if(idleTimer){ clearTimeout(idleTimer); idleTimer = null; }
+    if(state === 'after' && phone && phone.matches){ idleTimer = setTimeout(function(){ bar.setAttribute('data-idle', '1'); }, 1000); }
+  }
+  function onScroll(){ if(pending) return; pending = true; window.requestAnimationFrame(place); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  syncPlan(); place();
+})();
+</script>
