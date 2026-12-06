@@ -294,6 +294,8 @@
 #ps1c-{{ uid }} .ps-callout__u:last-child{margin-right:0;}
 /* callout card */
 #ps1c-{{ uid }} .ps-callout--card{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 12px; text-align:left; text-transform:none; letter-spacing:0; font-weight:400; font-size:13px; line-height:1.3; padding:18px 20px; border-radius:10px; background:linear-gradient(100deg,#182769 0%,#3446af 100%);}
+#ps1c-{{ uid }} .ps-callout--inset{position:relative;}
+#ps1c-{{ uid }} .ps-callout--inset::after{content:""; position:absolute; inset:6px; border:1px dotted rgba(255,255,255,0.85); border-radius:6px; pointer-events:none;}
 #ps1c-{{ uid }} .ps-callout__body{flex:1 1 0; display:flex; flex-direction:column; align-items:flex-start; gap:3px; min-width:0;}
 #ps1c-{{ uid }} .ps-callout__eyebrow{font-size:10.5px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:#b9c2f5; line-height:1.2;}
 #ps1c-{{ uid }} .ps-callout__title{display:block; font-size:18px; font-weight:800; letter-spacing:-0.02em; line-height:1.15; color:#fff;}
@@ -351,7 +353,7 @@ gauge|<path d="M2.5 11.5 A5.5 5.5 0 0 1 13.5 11.5" fill="none" stroke="{{ acc }}
 <div class="bod-pc1c{% if ps1c_default != 'ot' %} is-sub{% endif %}" role="radiogroup" data-ps1c-root data-ps1c-sub-code="{{ s.bf_sub_code | strip | escape }}" data-ps1c-bd-code="{{ s.bf_bd_sub_code | strip | escape }}" data-ps1c-ot-code="{{ s.ot_code | strip | escape }}" aria-label="{{ s.heading | default: 'Choose your plan' | escape }}">
   {%- if s.callout_title != blank -%}
     {%- comment -%} Callout card above the plan cards (also above the Black Friday bundle selector when a title is set): eyebrow / title / sub / link on the left, the countdown panel (Ends in 12d 07:45:13) on the right {%- endcomment -%}
-    <div class="ps-callout ps-callout--card">
+    <div class="ps-callout ps-callout--card{% if s.callout_inner_line %} ps-callout--inset{% endif %}">
       <div class="ps-callout__body">
         {%- if s.callout_eyebrow != blank -%}<span class="ps-callout__eyebrow">{{ s.callout_eyebrow | escape }}</span>{%- endif -%}
         <strong class="ps-callout__title">{{ s.callout_title | escape }}</strong>
