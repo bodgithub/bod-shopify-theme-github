@@ -348,7 +348,7 @@ gauge|<path d="M2.5 11.5 A5.5 5.5 0 0 1 13.5 11.5" fill="none" stroke="{{ acc }}
 {%- endif -%}
 
 <div id="ps1c-{{ uid }}">
-<div class="bod-pc1c{% if ps1c_default != 'ot' %} is-sub{% endif %}" role="radiogroup" data-ps1c-root data-ps1c-sub-code="{{ s.bf_sub_code | strip | escape }}" data-ps1c-bd-code="{{ s.bf_bd_sub_code | strip | escape }}" aria-label="{{ s.heading | default: 'Choose your plan' | escape }}">
+<div class="bod-pc1c{% if ps1c_default != 'ot' %} is-sub{% endif %}" role="radiogroup" data-ps1c-root data-ps1c-sub-code="{{ s.bf_sub_code | strip | escape }}" data-ps1c-bd-code="{{ s.bf_bd_sub_code | strip | escape }}" data-ps1c-ot-code="{{ s.ot_code | strip | escape }}" aria-label="{{ s.heading | default: 'Choose your plan' | escape }}">
   {%- if s.callout_title != blank -%}
     {%- comment -%} Callout card above the plan cards (also above the Black Friday bundle selector when a title is set): eyebrow / title / sub / link on the left, the countdown panel (Ends in 12d 07:45:13) on the right {%- endcomment -%}
     <div class="ps-callout ps-callout--card">
@@ -1016,6 +1016,10 @@ gauge|<path d="M2.5 11.5 A5.5 5.5 0 0 1 13.5 11.5" fill="none" stroke="{{ acc }}
       var bdCode = (codeHost.getAttribute(bfEl ? 'data-bfps-bd-code' : 'data-ps1c-bd-code') || '').trim();
       var mainCode = (codeHost.getAttribute(bfEl ? 'data-bfps-sub-code' : 'data-ps1c-sub-code') || '').trim();
       subCode = (c.getAttribute('data-ps1c-p') === 'bd') ? bdCode : mainCode;
+    }
+    // One-time card in the cards layout: optional code from the ot_code setting (data-ps1c-ot-code), e.g. a new-customer offer
+    if(!plan && !bfEl && c.getAttribute('data-ps1c-p') === 'ot'){
+      subCode = (root.getAttribute('data-ps1c-ot-code') || '').trim();
     }
     postItems(items, subCode);
   });
