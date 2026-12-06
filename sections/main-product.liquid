@@ -167,7 +167,11 @@
 <div class="side-panel side-availability" id="Pickup-Availability"></div>
 
 {%- if section.settings.enable_top_sticky_bar -%}
-	{%- render 'product-sticky-bar', product: product, section: section -%}
+	{%- if section.settings.top_bar_style == 'bottom' -%}
+		{%- render 'product-bottom-bar', product: product, section: section -%}
+	{%- else -%}
+		{%- render 'product-sticky-bar', product: product, section: section -%}
+	{%- endif -%}
 {%- endif -%}
 
 {%- assign side_panels = section.blocks | where: "type", "side_panel" -%}
@@ -387,6 +391,17 @@
       "id": "enable_top_sticky_bar",
       "label": "Show top sticky bar",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "top_bar_style",
+      "label": "Bar style",
+      "default": "top",
+      "info": "Bottom bar: needs the plan selector 1C. Shows the product, a supply dropdown and Add to cart once the whole product section has scrolled away. The colour and badge settings below apply to the top bar only.",
+      "options": [
+        { "value": "top", "label": "Slim bar under the menu" },
+        { "value": "bottom", "label": "Bottom bar with supply dropdown" }
+      ]
     },
     {
       "type": "select",
