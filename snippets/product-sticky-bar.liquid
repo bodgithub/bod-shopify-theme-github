@@ -18,6 +18,7 @@
   data-section="{{ section.id }}"
   data-target="{{ target_selector | escape }}"
   data-scope="{{ s.top_bar_scope | default: '.product-information' | escape }}"
+  data-after="{{ s.top_bar_show_after | default: 'button' }}"
   style="--psb-bg: {{ s.top_bar_bg }};--psb-text: {{ s.top_bar_text_color }};--psb-border: {{ s.top_bar_border_color }};--psb-button-bg: {{ s.top_bar_button_bg }};--psb-button-text: {{ s.top_bar_button_text_color }};--psb-badge-bg: {{ s.top_bar_badge_bg }};--psb-badge-text: {{ s.top_bar_badge_color }};"
   hidden
 >

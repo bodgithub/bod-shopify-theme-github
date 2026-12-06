@@ -18,6 +18,13 @@ if (!customElements.get('product-sticky-bar')) {
         return;
       }
 
+      /* data-after="section": wait until the whole product section has scrolled
+         away, not just the add-to-cart button. */
+      this.watch = this.target;
+      if (this.dataset.after === 'section') {
+        this.watch = document.getElementById(`shopify-section-${this.dataset.section}`) || this.target;
+      }
+
       this.removeAttribute('hidden');
       this.ticking = false;
       this.visible = false;
@@ -73,7 +80,7 @@ if (!customElements.get('product-sticky-bar')) {
       this.style.setProperty('--psb-top', `${offset}px`);
 
       /* Visible only once the CTA has passed above the bar's own top edge. */
-      const rect = this.target.getBoundingClientRect();
+      const rect = this.watch.getBoundingClientRect();
       const shouldShow = rect.bottom <= offset;
 
       if (shouldShow === this.visible) return;
@@ -100,8 +107,24 @@ if (!customElements.get('product-sticky-bar')) {
     /* Keep the bar's price in step with the main price element. */
     mirrorPrice() {
       const mirror = this.querySelector('[data-psb-price]');
+      if (!mirror) return;
+
+      /* Plan selector 1C on the page: show the selected plan card's price
+         (it carries any offer pricing) instead of the raw product price. */
+      const section = document.getElementById(`shopify-section-${this.dataset.section}`) || document;
+      if (section.querySelector('[data-ps1c-card]')) {
+        const syncCard = () => {
+          const card = section.querySelector('[data-ps1c-card].is-selected');
+          const price = card ? card.getAttribute('data-ps1c-price') : '';
+          if (price) mirror.textContent = price;
+        };
+        document.addEventListener('ps1c:select', () => window.requestAnimationFrame(syncCard));
+        syncCard();
+        return;
+      }
+
       const source = document.getElementById(`price-${this.dataset.section}`);
-      if (!mirror || !source) return;
+      if (!source) return;
 
       const sync = () => {
         if (mirror.innerHTML !== source.innerHTML) mirror.innerHTML = source.innerHTML;
