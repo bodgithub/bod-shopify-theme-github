@@ -3686,6 +3686,7 @@
         { "type": "text", "id": "callout_link", "label": "Link URL" },
         { "type": "text", "id": "bf_sub_code", "label": "Discount code applied with a subscription", "info": "Attached automatically when a subscription is added from this selector. Leave blank for none." },
         { "type": "text", "id": "bf_bd_sub_code", "label": "Discount code for the 1-month (bundle card) plan", "info": "Used instead of the code above when the third card (bd) is added as a subscription, e.g. BLACK-FRIDAY. Leave blank to use the code above." },
+        { "type": "text", "id": "ot_code", "label": "Discount code applied with a one-time purchase", "info": "Attached automatically when the one-time card is added from this selector (cards layout). Leave blank for none." },
         { "type": "select", "id": "bf_sub_layout", "label": "Subscription view layout", "default": "cards", "options": [ { "value": "cards", "label": "Plan cards stacked" }, { "value": "tiers", "label": "Tier buttons on top, chosen plan below" } ] },
         { "type": "text", "id": "bd_tier_badge", "label": "Tier badge \u00b7 1-month plan", "info": "Tier layout only: the small label above that plan's tier button, e.g. Black Friday deal." },
         { "type": "text", "id": "sub_tier_badge", "label": "Tier badge \u00b7 6-week plan" },
@@ -4096,6 +4097,12 @@
           "type": "text",
           "id": "ot_compare",
           "label": "Compare-at price"
+        },
+        {
+          "type": "text",
+          "id": "ot_pill",
+          "label": "Save pill (one-time card)",
+          "info": "Optional, e.g. 20% off. Blank = no pill."
         },
         {
           "type": "text",
