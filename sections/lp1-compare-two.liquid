@@ -1,0 +1,80 @@
+{%- comment -%}
+  LP1 · Two-column table + expert quote
+  A labelled table with two columns (one row can be highlighted) and an
+  expert quote card underneath.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+<div class="lp1 lp1-pad" style="padding-top:0;">
+  <div class="lp1-wrap lp1-wrap--narrow">
+    <div class="lp1-head">
+      {%- if s.heading != blank -%}<h2 class="lp1-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.subheading != blank -%}<p class="lp1-sub">{{ s.subheading }}</p>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="lp1-t2" role="table">
+        <div class="lp1-t2__row lp1-t2__row--head" role="row">
+          <span role="columnheader"><span class="visually-hidden">{{ s.label_heading }}</span></span>
+          <span role="columnheader">{{ s.col_1 }}</span>
+          <span role="columnheader">{{ s.col_2 }}</span>
+        </div>
+        {%- for block in section.blocks -%}
+          <div class="lp1-t2__row{% if block.settings.highlight %} lp1-t2__row--hl{% endif %}" role="row" {{ block.shopify_attributes }}>
+            <span class="lp1-t2__label" role="rowheader">{{ block.settings.label }}</span>
+            <span role="cell">{{ block.settings.col_1 }}</span>
+            <span role="cell">{{ block.settings.col_2 }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if s.quote != blank -%}
+      <figure class="lp1-expert" style="margin-left:0;margin-right:0;margin-bottom:0;">
+        <blockquote class="lp1-expert__quote" style="margin:0;padding:0;border:0;">{{ s.quote }}</blockquote>
+        <figcaption class="lp1-expert__who">
+          {%- if s.photo != blank -%}
+            {{ s.photo | image_url: width: 240 | image_tag: class: 'lp1-expert__photo', loading: 'lazy', alt: s.name }}
+          {%- else -%}
+            <span class="lp1-expert__photo" aria-hidden="true"></span>
+          {%- endif -%}
+          <span class="lp1-expert__meta">
+            <span class="lp1-expert__name" style="display:block;">{{ s.name }}</span>
+            <span class="lp1-expert__role" style="display:block;">{{ s.role }}</span>
+          </span>
+        </figcaption>
+      </figure>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Table + expert",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Text" },
+    { "type": "text", "id": "label_heading", "label": "Label column name (screen readers only)", "default": "Category" },
+    { "type": "text", "id": "col_1", "label": "Column 1 heading", "default": "What you tried" },
+    { "type": "text", "id": "col_2", "label": "Column 2 heading", "default": "What it works on" },
+    { "type": "header", "content": "Expert quote" },
+    { "type": "textarea", "id": "quote", "label": "Quote" },
+    { "type": "image_picker", "id": "photo", "label": "Photo", "info": "Square headshot, 240 x 240." },
+    { "type": "text", "id": "name", "label": "Name and credentials" },
+    { "type": "text", "id": "role", "label": "Role" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "col_1", "label": "Column 1" },
+        { "type": "text", "id": "col_2", "label": "Column 2" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight this row", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Table + expert", "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

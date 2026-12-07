@@ -1,0 +1,51 @@
+{%- comment -%}
+  LP1 · Timeline
+  Dotted timeline of up to six steps: a chip and one line of text each.
+  Across on desktop, stacked on mobile.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+<div class="lp1 lp1-pad">
+  <div class="lp1-wrap">
+    <div class="lp1-head">
+      {%- if s.heading != blank -%}<h2 class="lp1-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.subheading != blank -%}<p class="lp1-sub">{{ s.subheading }}</p>{%- endif -%}
+    </div>
+    <ol class="lp1-tl">
+      {%- for block in section.blocks -%}
+        <li class="lp1-tl__step" {{ block.shopify_attributes }}>
+          <span class="lp1-tl__chip">{{ block.settings.chip }}</span>
+          <span class="lp1-tl__line" aria-hidden="true"></span>
+          <p class="lp1-tl__text">{{ block.settings.text }}</p>
+          <span class="lp1-tl__line lp1-tl__line--after" aria-hidden="true"></span>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.note != blank -%}<p class="lp1-sub" style="font-size:12px;margin-top:28px;">{{ s.note }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Timeline",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cravings first. Cycles next." },
+    { "type": "textarea", "id": "subheading", "label": "Text" },
+    { "type": "textarea", "id": "note", "label": "Small note under the timeline" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "chip", "label": "Chip", "default": "Weeks 1–2" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Timeline", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

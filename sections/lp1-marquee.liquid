@@ -1,0 +1,49 @@
+{%- comment -%}
+  LP1 · Scrolling strip
+  A band of logos or short text items that scrolls sideways. Each block is a
+  logo image, or text when no image is set.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- if section.blocks.size > 0 -%}
+<div class="lp1 lp1-marquee" style="--lp1-marquee-s: {{ section.settings.speed }}s; background: {{ section.settings.bg }};">
+  <div class="lp1-marquee__track">
+    {%- for i in (1..2) -%}
+      <div class="lp1-marquee__set"{% if i == 2 %} aria-hidden="true"{% endif %}>
+        {%- for n in (1..section.settings.repeat) -%}
+          {%- for block in section.blocks -%}
+            <div class="lp1-marquee__item" {% if i == 1 and n == 1 %}{{ block.shopify_attributes }}{% endif %}>
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 400 | image_tag: alt: block.settings.text, loading: 'lazy' }}
+              {%- else -%}
+                {{ block.settings.text }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "LP1 · Scrolling strip",
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Seconds per loop", "min": 15, "max": 90, "step": 5, "default": 45 },
+    { "type": "range", "id": "repeat", "label": "Repeat items", "min": 1, "max": 4, "step": 1, "default": 2, "info": "Raise if the strip does not fill wide screens." },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Logo" },
+        { "type": "text", "id": "text", "label": "Text (also the logo alt text)", "default": "Third-party tested" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Scrolling strip", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

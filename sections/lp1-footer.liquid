@@ -1,0 +1,51 @@
+{%- comment -%}
+  LP1 · Footer
+  Slim footer: logo, one menu, footnotes and a copyright line. Optionally
+  hides the theme footer on this page.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+{%- if s.hide_theme_footer -%}
+  <style>.shopify-section-group-footer-group { display: none !important; }</style>
+{%- endif -%}
+<div class="lp1 lp1-foot" style="padding-bottom: {{ s.bottom_space }}px;">
+  <div class="lp1-wrap">
+    <a class="lp1-foot__logo{% if s.logo_white %} lp1-foot__logo--invert{% endif %}" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if s.logo != blank -%}
+        {{ s.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'lazy' }}
+      {%- else -%}
+        {{ shop.name | downcase }}
+      {%- endif -%}
+    </a>
+    {%- if s.menu != blank -%}
+      <ul class="lp1-foot__links">
+        {%- for link in s.menu.links -%}
+          <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if s.notes != blank -%}<div class="lp1-foot__notes">{{ s.notes }}</div>{%- endif -%}
+    <div class="lp1-foot__base">
+      <span>© {{ 'now' | date: '%Y' }} {{ shop.name }}</span>
+      <span>{{ s.rights }}</span>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Footer",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "checkbox", "id": "logo_white", "label": "Turn the logo white", "default": true },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+    { "type": "richtext", "id": "notes", "label": "Footnotes" },
+    { "type": "text", "id": "rights", "label": "Right-hand line", "default": "All rights reserved" },
+    { "type": "range", "id": "bottom_space", "label": "Space under footer", "min": 20, "max": 140, "step": 10, "unit": "px", "default": 100, "info": "Leaves room for the sticky add to cart bar." },
+    { "type": "checkbox", "id": "hide_theme_footer", "label": "Hide the theme footer on this page", "default": true }
+  ],
+  "presets": [{ "name": "LP1 · Footer" }]
+}
+{% endschema %}

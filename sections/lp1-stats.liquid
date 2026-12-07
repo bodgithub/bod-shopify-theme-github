@@ -1,0 +1,55 @@
+{%- comment -%}
+  LP1 · Study stats
+  Heading, study details and an optional image on the left; stat cards and
+  the study footnote on the right. Stacked on mobile.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+<div class="lp1 lp1--card lp1-pad">
+  <div class="lp1-wrap">
+    <div class="lp1-stats">
+      <div class="lp1-stats__intro">
+        {%- if s.heading != blank -%}<h2 class="lp1-h2">{{ s.heading }}</h2>{%- endif -%}
+        {%- if s.details != blank -%}<p class="lp1-stats__details">{{ s.details }}</p>{%- endif -%}
+        {%- if s.image != blank -%}
+          {{ s.image | image_url: width: 800 | image_tag: class: 'lp1-stats__img', loading: 'lazy', sizes: '300px', alt: s.image.alt }}
+        {%- endif -%}
+      </div>
+      <div class="lp1-stats__list">
+        {%- for block in section.blocks -%}
+          <div class="lp1-stat" {{ block.shopify_attributes }}>
+            <span class="lp1-stat__num">{{ block.settings.value }}</span>
+            <span class="lp1-stat__label">{{ block.settings.label }}</span>
+          </div>
+        {%- endfor -%}
+        {%- if s.footnote != blank -%}<div class="lp1-stats__note">{{ s.footnote }}</div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Study stats",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What the research on inositol shows*" },
+    { "type": "textarea", "id": "details", "label": "Study details" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. Product shot on a plain background, about 800 x 800." },
+    { "type": "richtext", "id": "footnote", "label": "Footnote" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Number", "default": "−75%" },
+        { "type": "text", "id": "label", "label": "Label" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Study stats", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }]
+}
+{% endschema %}

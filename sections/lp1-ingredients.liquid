@@ -1,0 +1,68 @@
+{%- comment -%}
+  LP1 · Ingredient cards
+  The first card runs full width (image left on desktop); the rest sit two
+  across. A one-line strip and a divider rule close the section.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+<div class="lp1" style="padding-top:8px;">
+  <div class="lp1-wrap lp1-wrap--narrow">
+    <div class="lp1-head">
+      {%- if s.heading != blank -%}<h2 class="lp1-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.subheading != blank -%}<p class="lp1-sub">{{ s.subheading }}</p>{%- endif -%}
+    </div>
+    <div class="lp1-ing">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+        -%}
+        <div class="lp1-ing__card{% if forloop.first and s.first_wide %} lp1-ing__card--wide{% endif %}" {{ block.shopify_attributes }}>
+          <div class="lp1-ing__media">
+            {%- if b.image != blank -%}
+              {{ b.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 460px, 90vw', widths: '500,750,1000', alt: b.title }}
+            {%- else -%}
+              <div class="lp1-ph">Image</div>
+            {%- endif -%}
+          </div>
+          <div class="lp1-ing__body">
+            {%- if b.tag != blank -%}<span class="lp1-chip">{{ b.tag }}</span>{%- endif -%}
+            <h3 class="lp1-ing__title">{{ b.title }}</h3>
+            {%- if b.subtitle != blank -%}<p class="lp1-ing__subt">{{ b.subtitle }}</p>{%- endif -%}
+            {%- if b.text != blank -%}<p class="lp1-ing__text">{{ b.text }}</p>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.strip != blank -%}<p class="lp1-strip">{{ s.strip }}</p>{%- endif -%}
+  </div>
+  {%- if s.rule -%}<hr class="lp1-rule">{%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Ingredient cards",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "subheading", "label": "Text" },
+    { "type": "checkbox", "id": "first_wide", "label": "First card full width", "default": true },
+    { "type": "text", "id": "strip", "label": "Strip text" },
+    { "type": "checkbox", "id": "rule", "label": "Divider line under the section", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape, about 1000 x 500." },
+        { "type": "text", "id": "tag", "label": "Tag" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Myo-inositol" },
+        { "type": "text", "id": "subtitle", "label": "Small line" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Ingredient cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}
