@@ -24,7 +24,6 @@
       "type": "lp1-hero",
       "settings": {
         "image": "shopify://shop_images/Hand_Hero_Banner_Dektop_2.jpg",
-        "image_mobile": "shopify://shop_images/Hand_Hero_Banner_Mobile_2.jpg",
         "heading": "Your symptoms were never random.",
         "text": "Cravings, afternoon crashes and irregular cycles are connected. Bodology is the full studied daily dose of myo + D-chiro inositol at 40:1, in one unflavored powder that supports how your body uses insulin.*",
         "button_label": "Claim 30% off now",
@@ -32,7 +31,8 @@
         "guarantee": "60-day money-back guarantee",
         "text_color": "#ffffff",
         "button_bg": "#ffffff",
-        "button_text": "#1a2874"
+        "button_text": "#1a2874",
+        "mobile_x": 70
       }
     },
     "lp1_marquee": {

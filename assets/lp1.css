@@ -67,6 +67,7 @@
 /* ---------- hero ---------- */
 .lp1-hero__media { position: relative; aspect-ratio: 390 / 290; overflow: hidden; background: var(--lp1-card); }
 .lp1-hero__media img, .lp1-hero__media .lp1-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lp1-hero__media img.lp1-hero__img--m { object-position: var(--lp1-hero-x, 50%) 50%; }
 .lp1-hero__img--d { display: none !important; }
 .lp1-hero__body { padding: 28px 20px 32px; text-align: center; }
 .lp1 .lp1-hero__h1 { margin: 0 0 14px; font-size: 30px; line-height: 1.12; font-weight: 400; letter-spacing: 0; color: inherit; text-transform: none; }
