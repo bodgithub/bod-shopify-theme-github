@@ -1,0 +1,54 @@
+{%- comment -%}
+  LP1 · Hero
+  Desktop: full-width image with the copy laid over the left side.
+  Mobile: image on top, copy centred underneath.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign img_m = s.image_mobile | default: s.image
+-%}
+<div class="lp1 lp1-hero" style="--lp1-hero-ink: {{ s.text_color }}; --lp1-hero-btn: {{ s.button_bg }}; --lp1-hero-btn-ink: {{ s.button_text }}; --lp1-hero-x: {{ s.mobile_x }}%;">
+  <div class="lp1-hero__media">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 2400 | image_tag: class: 'lp1-hero__img--d', loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '1200,1600,2000,2400', alt: s.image.alt }}
+    {%- endif -%}
+    {%- if img_m != blank -%}
+      {%- capture m_class -%}lp1-hero__img--m{% if s.image != blank %} lp1-hero__img--has-d{% endif %}{%- endcapture -%}
+      {{ img_m | image_url: width: 1100 | image_tag: class: m_class, loading: 'eager', sizes: '100vw', widths: '500,800,1100', alt: img_m.alt }}
+    {%- else -%}
+      <div class="lp1-ph">Hero image</div>
+    {%- endif -%}
+  </div>
+  <div class="lp1-hero__body">
+    {%- if s.heading != blank -%}<h1 class="lp1-hero__h1">{{ s.heading }}</h1>{%- endif -%}
+    {%- if s.text != blank -%}<p class="lp1-hero__text">{{ s.text }}</p>{%- endif -%}
+    {%- if s.button_label != blank -%}
+      <a class="lp1-btn lp1-hero__btn" href="{{ s.button_link | default: '#buy' }}">{{ s.button_label }}</a>
+    {%- endif -%}
+    {%- if s.guarantee != blank -%}
+      <div class="lp1-hero__g"><span class="lp1-tick">{% render 'lp1-icon', name: 'tick' %}{{ s.guarantee }}</span></div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Desktop image", "info": "Wide, about 2400 x 800. Keep the left 45% calm: the copy sits on it." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image", "info": "About 1100 x 820. No copy sits on it. Falls back to the desktop image." },
+    { "type": "range", "id": "mobile_x", "label": "Mobile crop focus", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 50, "info": "0 keeps the left of the image, 100 the right." },
+    { "type": "text", "id": "heading", "label": "Headline", "default": "Your symptoms were never random." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "#buy", "info": "#buy scrolls to the buy box." },
+    { "type": "text", "id": "guarantee", "label": "Line under button", "default": "60-day money-back guarantee" },
+    { "type": "header", "content": "Desktop colours (copy over the image)" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
+    { "type": "color", "id": "button_bg", "label": "Button", "default": "#ffffff" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#1a2874" }
+  ],
+  "presets": [{ "name": "LP1 · Hero" }]
+}
+{% endschema %}

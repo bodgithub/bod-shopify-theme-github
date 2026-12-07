@@ -1,0 +1,54 @@
+{%- comment -%}
+  LP1 · Header
+  Offer strip + minimal bar (centred logo, cart button). Optionally hides the
+  theme header group so the landing page has no navigation to leak traffic.
+  The cart button clicks the theme's hidden #cart-drawer-toggle.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lp1.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign s = section.settings
+-%}
+{%- if s.hide_theme_header -%}
+  <style>
+    .shopify-section-group-header-group { display: none !important; }
+    #shopify-section-{{ section.id }} { position: sticky; top: 0; z-index: 40; }
+  </style>
+{%- endif -%}
+<div class="lp1 lp1-header" style="--lp1-logo-h: {{ s.logo_height }}px;">
+  {%- if s.announce != blank -%}
+    <div class="lp1-announce">
+      {%- if s.announce_link != blank -%}<a href="{{ s.announce_link }}">{{ s.announce }}</a>{%- else -%}{{ s.announce }}{%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="lp1-bar">
+    <a class="lp1-bar__logo" href="{{ s.logo_link | default: routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {%- if s.logo != blank -%}
+        {{ s.logo | image_url: width: 400 | image_tag: alt: shop.name, loading: 'eager' }}
+      {%- else -%}
+        {{ shop.name | downcase }}
+      {%- endif -%}
+      {%- if s.tagline != blank -%}<span class="lp1-bar__tag">{{ s.tagline }}</span>{%- endif -%}
+    </a>
+    <button type="button" class="lp1-bar__cart" data-lp1-cart data-cart-url="{{ routes.cart_url }}" aria-label="Open cart">
+      {% render 'lp1-icon', name: 'cart' %}
+      <span class="lp1-bar__count" data-lp1-count data-count="{{ cart.item_count }}">{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</span>
+    </button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Header",
+  "settings": [
+    { "type": "text", "id": "announce", "label": "Offer strip text", "default": "New customers: 30% off your first subscription order" },
+    { "type": "url", "id": "announce_link", "label": "Offer strip link" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 16, "max": 48, "step": 2, "unit": "px", "default": 26 },
+    { "type": "text", "id": "tagline", "label": "Line under logo" },
+    { "type": "url", "id": "logo_link", "label": "Logo link" },
+    { "type": "checkbox", "id": "hide_theme_header", "label": "Hide the theme header on this page", "default": true }
+  ],
+  "presets": [{ "name": "LP1 · Header" }]
+}
+{% endschema %}

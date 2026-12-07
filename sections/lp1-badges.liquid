@@ -1,0 +1,54 @@
+{%- comment -%}
+  LP1 · Badge row
+  Up to eight circled icons with a small caps label. One row on desktop,
+  two per row on mobile.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+<div class="lp1 lp1-pad" style="padding-top:36px;padding-bottom:36px;">
+  <div class="lp1-wrap">
+    <ul class="lp1-badges">
+      {%- for block in section.blocks -%}
+        <li class="lp1-badge" {{ block.shopify_attributes }}>
+          <span class="lp1-badge__ic">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 96 | image_tag: alt: '', loading: 'lazy' }}
+            {%- else -%}
+              {% render 'lp1-icon', name: block.settings.icon %}
+            {%- endif -%}
+          </span>
+          <span>{{ block.settings.label }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Badge row",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "leaf",
+          "options": [
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "wheat", "label": "Wheat crossed out" },
+            { "value": "dna", "label": "DNA" },
+            { "value": "flask", "label": "Flask" },
+            { "value": "flag", "label": "Flag" },
+            { "value": "shield", "label": "Shield tick" },
+            { "value": "doc", "label": "Document" }
+          ]
+        },
+        { "type": "image_picker", "id": "image", "label": "Custom icon", "info": "Optional. Replaces the icon above." },
+        { "type": "text", "id": "label", "label": "Label", "default": "Vegan" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Badge row", "blocks": [{ "type": "badge" }, { "type": "badge" }, { "type": "badge" }] }]
+}
+{% endschema %}

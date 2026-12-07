@@ -1,0 +1,81 @@
+{%- comment -%}
+  LP1 · Us vs them
+  Feature table with a tinted "us" column and a plain "them" column. Each
+  cell is a tick, a cross or short text.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+<div class="lp1 lp1--card lp1-pad">
+  <div class="lp1-wrap">
+    <div class="lp1-head lp1-vs__head">
+      {%- if s.eyebrow != blank -%}<p class="lp1-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="lp1-h2">{{ s.heading }}</h2>{%- endif -%}
+      {%- if s.subheading != blank -%}<p class="lp1-sub">{{ s.subheading }}</p>{%- endif -%}
+    </div>
+    <div class="lp1-vs" role="table">
+      <div role="row" style="display:contents;">
+        <span class="lp1-vs__c lp1-vs__c--label lp1-vs__c--h" role="columnheader">{{ s.label_heading }}</span>
+        <span class="lp1-vs__c lp1-vs__c--us lp1-vs__c--h lp1-vs__c--first" role="columnheader">{{ s.us_label }}</span>
+        <span class="lp1-vs__c lp1-vs__c--them lp1-vs__c--h lp1-vs__c--first" role="columnheader">{{ s.them_label }}</span>
+      </div>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign last = ''
+          if forloop.last
+            assign last = ' lp1-vs__c--last'
+          endif
+        -%}
+        <div role="row" style="display:contents;" {{ block.shopify_attributes }}>
+          <span class="lp1-vs__c lp1-vs__c--label" role="rowheader">{{ b.label }}</span>
+          <span class="lp1-vs__c lp1-vs__c--us{{ last }}" role="cell">
+            {%- case b.us_type -%}
+              {%- when 'check' -%}{% render 'lp1-icon', name: 'tick' %}<span class="visually-hidden">Yes</span>
+              {%- when 'cross' -%}{% render 'lp1-icon', name: 'cross' %}<span class="visually-hidden">No</span>
+              {%- else -%}{{ b.us_text }}
+            {%- endcase -%}
+          </span>
+          <span class="lp1-vs__c lp1-vs__c--them{{ last }}" role="cell">
+            {%- case b.them_type -%}
+              {%- when 'check' -%}{% render 'lp1-icon', name: 'tick' %}<span class="visually-hidden">Yes</span>
+              {%- when 'cross' -%}{% render 'lp1-icon', name: 'cross' %}<span class="visually-hidden">No</span>
+              {%- else -%}{{ b.them_text }}
+            {%- endcase -%}
+          </span>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}<p class="lp1-vs__note">{{ s.note }}</p>{%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Us vs them",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Not your average inositol" },
+    { "type": "textarea", "id": "subheading", "label": "Text" },
+    { "type": "text", "id": "label_heading", "label": "Label column heading", "default": "Feature" },
+    { "type": "text", "id": "us_label", "label": "Our column heading", "default": "Bodology" },
+    { "type": "text", "id": "them_label", "label": "Their column heading", "default": "Typical inositol brand" },
+    { "type": "text", "id": "note", "label": "Small note under the table" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "select", "id": "us_type", "label": "Our cell", "default": "check", "options": [{ "value": "check", "label": "Tick" }, { "value": "cross", "label": "Cross" }, { "value": "text", "label": "Text" }] },
+        { "type": "text", "id": "us_text", "label": "Our text" },
+        { "type": "select", "id": "them_type", "label": "Their cell", "default": "cross", "options": [{ "value": "check", "label": "Tick" }, { "value": "cross", "label": "Cross" }, { "value": "text", "label": "Text" }] },
+        { "type": "text", "id": "them_text", "label": "Their text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Us vs them", "blocks": [{ "type": "row" }, { "type": "row" }, { "type": "row" }] }]
+}
+{% endschema %}

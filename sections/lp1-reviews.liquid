@@ -1,0 +1,59 @@
+{%- comment -%}
+  LP1 · Review cards
+  Carousel of written reviews: stars, title, text, name and a verified line.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'lp1.js' | asset_url }}" defer="defer"></script>
+<div class="lp1 lp1-pad">
+  <div class="lp1-wrap lp1-wrap--reviews">
+    {%- if section.settings.heading != blank -%}
+      <div class="lp1-head"><h2 class="lp1-h2">{{ section.settings.heading }}</h2></div>
+    {%- endif -%}
+    <div data-lp1-carousel>
+      <ul class="lp1-car__track">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign b = block.settings
+          -%}
+          <li class="lp1-car__item" {{ block.shopify_attributes }}>
+            <article class="lp1-vcard">
+              <div class="lp1-stars" role="img" aria-label="5 out of 5 stars">
+                {%- for i in (1..5) -%}{% render 'lp1-icon', name: 'star' %}{%- endfor -%}
+              </div>
+              {%- if b.title != blank -%}<h3 class="lp1-vcard__title" style="margin-top:0;">{{ b.title }}</h3>{%- endif -%}
+              <p class="lp1-vcard__text">{{ b.text }}</p>
+              <p class="lp1-vcard__name">{{ b.name }}</p>
+              {%- if b.verified != blank -%}<p class="lp1-vcard__ver">{% render 'lp1-icon', name: 'verified' %}{{ b.verified }}</p>{%- endif -%}
+            </article>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="lp1-car__nav">
+        <button type="button" class="lp1-car__btn" data-lp1-prev aria-label="Previous">{% render 'lp1-icon', name: 'prev' %}</button>
+        <button type="button" class="lp1-car__btn" data-lp1-next aria-label="Next">{% render 'lp1-icon', name: 'next' %}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · Review cards",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real women, real reviews" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Review" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "verified", "label": "Verified line", "default": "Verified buyer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · Review cards", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

@@ -1,0 +1,40 @@
+{%- comment -%}
+  LP1 · FAQ
+  Plain accordion list (native details/summary), no heading by default.
+{%- endcomment -%}
+{{ 'lp1.css' | asset_url | stylesheet_tag }}
+<div class="lp1 lp1-pad">
+  <div class="lp1-wrap lp1-wrap--faq">
+    {%- if section.settings.heading != blank -%}
+      <div class="lp1-head"><h2 class="lp1-h2">{{ section.settings.heading }}</h2></div>
+    {%- endif -%}
+    <div class="lp1-faq">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}{% render 'lp1-icon', name: 'plus' %}</summary>
+          <div class="lp1-faq__a">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "LP1 · FAQ",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long before I notice anything?" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "LP1 · FAQ", "blocks": [{ "type": "faq" }, { "type": "faq" }, { "type": "faq" }] }]
+}
+{% endschema %}
