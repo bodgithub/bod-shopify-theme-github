@@ -17,7 +17,7 @@
   letter-spacing: 0;
 }
 .lp1 *, .lp1 *::before, .lp1 *::after { box-sizing: border-box; }
-.lp1 p { margin: 0; }
+:where(.lp1) p { margin: 0; }
 .lp1 img { display: block; max-width: 100%; }
 .lp1--card { background: var(--lp1-card); }
 .lp1-wrap { max-width: 1170px; margin: 0 auto; padding: 0 20px; }
@@ -146,7 +146,7 @@
 .lp1-ing__subt { font-size: 12.5px; color: var(--lp1-muted); margin-bottom: 8px; }
 .lp1-ing__text { font-size: 14px; line-height: 1.45; }
 .lp1-strip { margin-top: 22px; padding: 16px 0; border-top: 1px solid var(--lp1-line); border-bottom: 1px solid var(--lp1-line); text-align: center; font-size: 14px; font-weight: 500; }
-.lp1-rule { border: 0; border-top: 1px solid var(--lp1-ink); margin: 48px 0 0; }
+.lp1 .lp1-rule { border: 0; border-top: 1px solid var(--lp1-ink); margin: 48px 0 0; width: 100%; max-width: none; height: 0; background: none; }
 
 /* ---------- faq ---------- */
 .lp1-faq { border-top: 1px solid var(--lp1-line); }
@@ -254,7 +254,7 @@
   .lp1-ing__card--wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 28px; }
   .lp1-ing__card--wide .lp1-ing__media { flex: 0 0 30%; aspect-ratio: 27 / 22; }
   .lp1-ing__title { font-size: 21px; }
-  .lp1-rule { margin-top: 72px; }
+  .lp1 .lp1-rule { margin-top: 72px; }
 
   .lp1-stats { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; max-width: 1080px; margin: 0 auto; }
   .lp1-stats__intro { text-align: left; }

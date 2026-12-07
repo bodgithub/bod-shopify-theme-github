@@ -27,8 +27,18 @@
     update();
   }
 
+  /* Sticky header: let the offer strip scroll away and keep only the logo bar pinned. */
+  function stickBar() {
+    var strip = document.querySelector('.lp1-header .lp1-announce');
+    var sec = strip && strip.closest('.shopify-section');
+    if (!sec || getComputedStyle(sec).position !== 'sticky') return;
+    sec.style.top = -strip.offsetHeight + 'px';
+  }
+  window.addEventListener('resize', stickBar);
+
   function init() {
     document.querySelectorAll('[data-lp1-carousel]').forEach(initCarousel);
+    stickBar();
   }
 
   document.addEventListener('click', function (e) {
