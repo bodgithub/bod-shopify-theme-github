@@ -164,7 +164,7 @@
 .lp1-stats { display: grid; gap: 26px; }
 .lp1-stats__intro { text-align: center; }
 .lp1-stats__details { font-size: 14px; line-height: 1.45; max-width: 420px; margin: 0 auto; }
-.lp1-stats__img { margin: 22px auto 0; max-width: 300px; }
+.lp1 .lp1-stats__img { margin: 22px auto 0; max-width: 300px; }
 .lp1-stats__list { display: grid; gap: 14px; }
 .lp1-stat { display: flex; align-items: center; gap: 24px; background: var(--lp1-bg); padding: 24px 28px; }
 .lp1-stat__num { font-size: 34px; font-weight: 300; line-height: 1; flex: none; min-width: 92px; }
@@ -261,7 +261,7 @@
   .lp1-stats__intro { text-align: left; }
   .lp1-stats__intro .lp1-h2 { text-align: left; }
   .lp1-stats__details { margin: 0; }
-  .lp1-stats__img { margin-left: 0; }
+  .lp1 .lp1-stats__img { margin-left: 0; }
   .lp1-stat { padding: 34px 40px; gap: 32px; }
   .lp1-stat__num { font-size: 42px; min-width: 110px; }
 
