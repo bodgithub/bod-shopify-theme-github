@@ -4414,6 +4414,8 @@ h1 b, h2 b, h3 b, h4 b, .h1 b, .h1-large b, .h1-xlarge b, .h2 b, .h3 b { color: 
 .section-community-videos :is(h1, h2, h3, h4, .h1, .h2, .h3) :is(em, strong, b),
 .collapsible-content--has-bg :is(h1, h2, h3, h4, .h1, .h2, .h3) :is(em, strong, b),
 .footer :is(h1, h2, h3, h4, .h1, .h2, .h3) :is(em, strong, b) { color: inherit; }
+/* The clinicians carousel has a light background, so its heading keeps the lighter blue italic. */
+.testimonials-main-section .testimonials--headings :is(h1, h2, h3, h4, .h1, .h2, .h3) :is(em, strong, b) { color: #4d61cf; }
 .rte strong, .rte b, .post-content strong, .post-content b { color: #4d61cf; }
 /* Bold words inside the hero banner's heading (H1/H2/H3 at any heading size) and its subheading line
    use the same bold colour as body copy. The .rte rule above only reaches the hero's text block. */
